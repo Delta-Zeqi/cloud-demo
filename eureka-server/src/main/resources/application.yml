@@ -1,0 +1,12 @@
+server:
+  port: 10086  # 端口
+spring:
+  application:
+    name: eurekaserver  # eureka的微服务名称
+eureka:
+#  因为eureka自己也是一个微服务，所以也需要将自己注册到 eureka 中
+#  也为了更方便在 eureka 集群中，通信用的
+  client:
+    service-url:   # eureka的地址信息
+#    因为这里是单机，所以配的是自己，如果是集群，那么配置集群的地址
+      defaultZone: http://127.0.0.1:10086/eureka
